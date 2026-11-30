@@ -1,3 +1,4 @@
+
 name: Build Heartgram APK
 
 on:
@@ -8,15 +9,18 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
 
-      - uses: subosito/flutter-action@v2
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
         with:
           channel: stable
 
-      - name: Generate Android project
-        run: flutter create . --platforms=android --project-name heartgram
+      - name: Check Flutter
+        run: flutter doctor -v
 
       - name: Install dependencies
         run: flutter pub get
@@ -24,9 +28,9 @@ jobs:
       - name: Build APK
         run: flutter build apk --release
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
-          name: heartgram-apk
+          name: Heartgram-APK
           path: build/app/outputs/flutter-apk/app-release.apk
-
-
+          
