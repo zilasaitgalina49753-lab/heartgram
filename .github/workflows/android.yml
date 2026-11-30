@@ -21,6 +21,9 @@ jobs:
       - name: Check Flutter
         run: flutter doctor -v
 
+      - name: Generate Android project
+      run: flutter create . --platforms=android --project-name heartgram
+      
       - name: Install dependencies
         run: flutter pub get
 
@@ -32,5 +35,6 @@ jobs:
         with:
           name: Heartgram-APK
           path: build/app/outputs/flutter-apk/app-release.apk
+
 
           
