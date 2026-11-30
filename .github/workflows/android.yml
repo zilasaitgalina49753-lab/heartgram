@@ -1,7 +1,7 @@
 name: Build Heartgram APK
 
 on:
-  workflow_dispatch:
+  :
   push:
     branches: [main]
 
@@ -35,6 +35,7 @@ jobs:
         with:
           name: Heartgram-APK
           path: build/app/outputs/flutter-apk/app-release.apk
+
 
 
 
